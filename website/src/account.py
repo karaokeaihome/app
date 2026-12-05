@@ -194,7 +194,7 @@ function vipDraw(m){var t=plan(m).tier;$('vipIc').innerHTML=badge('adv',18);$('v
   $('vipState').textContent=t==='adv'?L.vip_on:L.vip_free;$('bVip').classList.toggle('hide',t==='adv')}
 $('bVip').onclick=function(){$('vipBox').classList.toggle('hide')};$('bVipBuy').onclick=function(){msg('m6',L.vip_soon)};
 function goApp(w){if(!tok||!me)return;window.open('https://app.karaokeaihome.com/app/#acct='+encodeURIComponent(tok)+'&em='+encodeURIComponent(me.email||'')+'&nm='+encodeURIComponent(me.name||'')+'&go='+w+'&lang='+LG,'_blank')}
-$('bGoSan').onclick=function(){goApp('san')};$('bGoStu').onclick=function(){goApp('stu')};$('bGoGuide').onclick=function(e){e.preventDefault();goApp('guide')};
+$('bGoSan').onclick=function(){goApp('san')};$('bGoStu').onclick=function(){goApp('stu')};
 function notifs(n){n=n||{};$('notifs').innerHTML=['san','top','upd','promo'].map(function(k){return '<label class="sw"><span>'+esc(L['k_'+k])+'</span><input type="checkbox" data-k="'+k+'"'+(n[k]?' checked':'')+'></label>'}).join('')}
 $('notifs').onchange=function(){var n={};[].forEach.call($('notifs').querySelectorAll('input'),function(i){n[i.dataset.k]=i.checked?1:0});api('/w/acct/notif',{json:{notif:n}}).then(function(j){msg('m4',j.ok?L.saved:L.e_net,!j.ok)})};
 if(tok)load();else if(pending()){email=pending();$('iEmail').value=email;toCode()}else show('stEmail');
@@ -205,6 +205,7 @@ def page(l, e):
     t = T[l]
     import json
     t['cai'] = ('/' if l=='vi' else '/%s/'%l)+'cai-loa/'
+    t['guide_url'] = ('/' if l=='vi' else '/%s/'%l)+'huong-dan/'
     return ('<div class="acc"><h1 id="accH">%s</h1><p class="lead">%s</p>'
      '<div id="stEmail" class="card"><label>%s</label><input id="iEmail" type="email" autocomplete="email" inputmode="email"><button id="bSend">%s</button><button class="o" id="bHave" style="margin-left:8px">%s</button><div id="m1" class="msg"></div><p class="mute" style="font-size:.9rem">%s</p></div>'
      '<div id="stCode" class="card hide"><div id="m2" class="msg"></div><label>%s</label><input id="iCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><div class="row"><button id="bLogin">%s</button><button class="o" id="bResend">%s</button><button class="o" id="bOther">%s</button></div></div>'
@@ -216,7 +217,7 @@ def page(l, e):
      '<div class="card"><h2 style="margin-top:0">%s</h2>'
      '<a class="li" href="%s"><i>🔄</i><span><b>%s</b><small>%s</small></span></a>'
      '<a class="li" href="%s"><i>🧰</i><span><b>%s</b><small>%s</small></span></a>'
-     '<a class="li" id="bGoGuide" href="#"><i>📘</i><span><b>%s</b><small>%s</small></span></a></div>'
+     '<a class="li" id="bGoGuide" href="%s"><i>📘</i><span><b>%s</b><small>%s</small></span></a></div>'
      '<div class="card"><h2 style="margin-top:0">📬 %s</h2><p class="mute" style="font-size:.9rem">%s</p><div id="notifs"></div><div id="m4" class="msg"></div></div>'
      '<div class="card"><h2 style="margin-top:0">%s</h2><div id="player" class="player hide"><b id="pTitle"></b><div class="v"><div id="yt"></div></div><div class="row" style="margin-top:8px"><label class="mute">%s</label><input id="vol" type="range" min="0" max="100" value="90" style="flex:1;margin:0"><button class="o" id="bStop">%s</button></div></div><div id="songs"></div></div>'
      '<div class="card"><h2 style="margin-top:0">%s</h2><label>%s</label><div class="row"><input id="iName" maxlength="30" style="flex:1;margin:0"><button id="bName">%s</button></div>'
@@ -227,7 +228,7 @@ def page(l, e):
      '<div id="delBox" class="card hide" style="border:1px solid #6b2a2a"><p>%s</p><button class="r" id="bDelCode">%s</button><div id="delStep" class="hide"><label>%s</label><input id="iDelCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><div class="row"><button class="r" id="bDelGo">%s</button><button class="o" id="bDelNo">%s</button></div></div><div id="m5" class="msg"></div></div></div></div>'
      '<script>window.ACC_L=%s;window.ACC_LANG=%s;</script><script src="/account.js"></script>') % (
         e(t['h']), e(t['lead']), e(t['email']), e(t['send']), e(t['have']), e(t['note']), e(t['code']), e(t['login']), e(t['resend']), e(t['other']),
-        e(t['hi']), e(t['vip']), e(t['vip_sub']), e(t['vip_ben']), ''.join('<div class="vben"><i>%s</i><span><b>%s</b><small>%s</small></span></div>'%(a,e(b),e(c)) for a,b,c in VB[l]), e(t['p1']), e(t['py']), e(t['p2']), e(t['pm']), e(t['vip']), e(t['go_h']), e(t['go_san']), e(t['go_stu']), e(t['go_note']), e(t['tools']), t['cai'], e(t['upd']), e(t['updn']), t['cai'], e(t['setup']), e(t['setupn']), e(t['go_guide']), e(t['guiden']), e(t['nt_h']), e(t['nt_n']), e(t['songs']), e(t['voice']), e(t['stop']), e(t['acct']), e(t['name']), e(t['save']), e(t['avatar']), e(t['pick']), e(t['rmav']),
+        e(t['hi']), e(t['vip']), e(t['vip_sub']), e(t['vip_ben']), ''.join('<div class="vben"><i>%s</i><span><b>%s</b><small>%s</small></span></div>'%(a,e(b),e(c)) for a,b,c in VB[l]), e(t['p1']), e(t['py']), e(t['p2']), e(t['pm']), e(t['vip']), e(t['go_h']), e(t['go_san']), e(t['go_stu']), e(t['go_note']), e(t['tools']), t['cai'], e(t['upd']), e(t['updn']), t['cai'], e(t['setup']), e(t['setupn']), t['guide_url'], e(t['go_guide']), e(t['guiden']), e(t['nt_h']), e(t['nt_n']), e(t['songs']), e(t['voice']), e(t['stop']), e(t['acct']), e(t['name']), e(t['save']), e(t['avatar']), e(t['pick']), e(t['rmav']),
         e(t['warranty']), e(t['logout']), e(t['delacct']), e(t['delacctq']), e(t['del_send']), e(t['code']), e(t['del_go']), e(t['del_no']), json.dumps(t, ensure_ascii=False).replace('</', '<\\/'), json.dumps(l))
 
 for _l,_v in {'vi': 'Tính theo loa, cả nhà dùng chung', 'en': 'Per speaker, shared by the whole family', 'ja': 'スピーカー単位、家族みんなで共有', 'ko': '스피커 단위, 온 가족이 함께', 'fr': 'Par enceinte, partagé en famille', 'zh': '按音箱计算，全家共享'}.items(): T[_l]['vip_sub']=_v
