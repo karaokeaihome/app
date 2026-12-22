@@ -193,7 +193,7 @@ def privacy(l):
     return simple(l,'privacy/',p['pv_title'],b,True)
 def terms(l):
     p=P[l]
-    b='<h1>%s</h1><p class="mute">%s</p>%s'%(e(p['tm_title']),e(p['pv_eff']),blocks(l,LG[l]['tm']))
+    b='<h1>%s</h1><p class="mute">%s</p>%s'%(e(p['tm_title']),e(p['tm_eff']),blocks(l,LG[l]['tm']))
     return simple(l,'terms/',p['tm_title'],b,True)
 os.makedirs(os.path.join(OUT,'img'),exist_ok=True)
 qr(SITE+APK,'qr-android.svg'); qr(SITE+IOS,'qr-iphone.svg')
